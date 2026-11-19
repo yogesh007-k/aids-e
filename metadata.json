@@ -1,0 +1,6 @@
+{
+  "name": "SENI MATE",
+  "description": "Your Campus. Your Knowledge. Your AI Companion. An AI-powered college knowledge, mentorship, and academic exam preparation ecosystem connecting juniors, seniors, and faculty tutors.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
