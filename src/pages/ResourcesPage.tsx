@@ -74,9 +74,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ mode }) => {
   const [asVersionId, setAsVersionId] = useState('');
   const [uploadFeedback, setUploadFeedback] = useState<{ type: 'error' | 'success' | 'warning'; text: string } | null>(null);
 
-  if (!currentUser) return null;
-
-  const isJunior = currentUser.role === 'junior';
+  const isJunior = currentUser?.role === 'junior';
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -160,11 +158,12 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ mode }) => {
   };
 
   const visibleResources = useMemo(() => {
+    const userId = currentUser?.id || '';
     let list = state.resources;
     if (isJunior || mode === 'explore') {
       list = list.filter((r) => r.status === 'Approved');
     } else if (mode === 'my-resources') {
-      list = list.filter((r) => r.uploaderId === currentUser.id);
+      list = list.filter((r) => r.uploaderId === userId);
     }
 
     return list
@@ -172,7 +171,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ mode }) => {
         if (deptFilter !== 'All' && r.department !== deptFilter) return false;
         if (semFilter !== 'All' && String(r.semester) !== semFilter) return false;
         if (!isJunior && statusFilter !== 'All' && r.status !== statusFilter) return false;
-        if (onlyBookmarked && !r.bookmarkUserIds.includes(currentUser.id)) return false;
+        if (onlyBookmarked && !r.bookmarkUserIds.includes(userId)) return false;
         if (searchTerm.trim()) {
           const q = searchTerm.toLowerCase();
           const hit = `${r.title} ${r.subject} ${r.topic} ${r.uploaderName} ${r.format}`.toLowerCase().includes(q);
@@ -195,7 +194,7 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ mode }) => {
     state.feedbacks,
     isJunior,
     mode,
-    currentUser.id,
+    currentUser?.id,
     deptFilter,
     semFilter,
     statusFilter,
@@ -204,20 +203,31 @@ export const ResourcesPage: React.FC<ResourcesPageProps> = ({ mode }) => {
     sortBy,
   ]);
 
+  if (!currentUser) return null;
+
   const handleDownload = (res: Resource) => {
     downloadResource(res.id);
-    const content =
-      res.extractedText ||
-      `${res.title}\nSubject: ${res.subject} (Sem ${res.semester})\nUploaded by: ${res.uploaderName}\n\n${res.description}`;
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${res.fileName.replace(/\.[^.]+$/, '')}_notes.txt`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
+    if (res.fileDataUrl) {
+      const link = document.createElement('a');
+      link.href = res.fileDataUrl;
+      link.download = res.fileName;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    } else {
+      const content =
+        res.extractedText ||
+        `${res.title}\nSubject: ${res.subject} (Sem ${res.semester})\nUploaded by: ${res.uploaderName}\n\n${res.description}`;
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `${res.fileName.replace(/\.[^.]+$/, '')}_notes.txt`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
     setActionToast(`Downloaded "${res.title}"`);
   };
 

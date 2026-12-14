@@ -48,25 +48,25 @@ const AppRouter: React.FC = () => {
       case 'dashboard':
         return <DashboardPage />;
       case 'resources':
-        return <ResourcesPage mode="explore" />;
+        return <ResourcesPage key={activePage} mode="explore" />;
       case 'upload-resource':
-        return <ResourcesPage mode="upload" />;
+        return <ResourcesPage key={activePage} mode="upload" />;
       case 'my-resources':
-        return <ResourcesPage mode="my-resources" />;
+        return <ResourcesPage key={activePage} mode="my-resources" />;
       case 'file-approval':
-        return <ResourcesPage mode="file-approval" />;
+        return <ResourcesPage key={activePage} mode="file-approval" />;
       case 'all-resources':
-        return <ResourcesPage mode="all-resources" />;
+        return <ResourcesPage key={activePage} mode="all-resources" />;
       case 'smart-search':
         return <SmartSearchPage />;
       case 'ask-doubt':
-        return <DoubtsPage mode="ask" />;
+        return <DoubtsPage key={activePage} mode="ask" />;
       case 'doubt-circle':
-        return <DoubtsPage mode="circle" />;
+        return <DoubtsPage key={activePage} mode="circle" />;
       case 'student-doubts':
-        return <DoubtsPage mode="senior-inbox" />;
+        return <DoubtsPage key={activePage} mode="senior-inbox" />;
       case 'discussion-moderation':
-        return <DoubtsPage mode="tutor-moderation" />;
+        return <DoubtsPage key={activePage} mode="tutor-moderation" />;
       case 'mate-ai':
         return <MateAIPage />;
       case 'mock-tests':
@@ -76,34 +76,34 @@ const AppRouter: React.FC = () => {
       case 'roadmap':
         return <RoadmapPage />;
       case 'mentorship':
-        return <MentorshipPage mode="marketplace" />;
+        return <MentorshipPage key={activePage} mode="marketplace" />;
       case 'mentorship-requests':
-        return <MentorshipPage mode="senior-requests" />;
+        return <MentorshipPage key={activePage} mode="senior-requests" />;
       case 'external-hub':
-        return <ExternalHubPage mode="hub" />;
+        return <ExternalHubPage key={activePage} mode="hub" />;
       case 'link-approval':
-        return <ExternalHubPage mode="tutor-approval" />;
+        return <ExternalHubPage key={activePage} mode="tutor-approval" />;
       case 'feedback':
       case 'feedback-management':
-        return <FeedbackPage />;
+        return <FeedbackPage key={activePage} />;
       case 'leaderboard':
-        return <LeaderboardAndPassportPage mode="leaderboard" />;
+        return <LeaderboardAndPassportPage key={activePage} mode="leaderboard" />;
       case 'my-contributions':
-        return <LeaderboardAndPassportPage mode="contributions" />;
+        return <LeaderboardAndPassportPage key={activePage} mode="contributions" />;
       case 'passport':
-        return <LeaderboardAndPassportPage mode="passport" />;
+        return <LeaderboardAndPassportPage key={activePage} mode="passport" />;
       case 'missing-monitor':
-        return <TutorToolsPage mode="missing-monitor" />;
+        return <TutorToolsPage key={activePage} mode="missing-monitor" />;
       case 'resource-quality':
-        return <TutorToolsPage mode="resource-quality" />;
+        return <TutorToolsPage key={activePage} mode="resource-quality" />;
       case 'student-analytics':
-        return <TutorToolsPage mode="student-analytics" />;
+        return <TutorToolsPage key={activePage} mode="student-analytics" />;
       case 'announcements':
-        return <TutorToolsPage mode="announcements" />;
+        return <TutorToolsPage key={activePage} mode="announcements" />;
       case 'notifications':
-        return <NotificationsAndProfilePage mode="notifications" />;
+        return <NotificationsAndProfilePage key={activePage} mode="notifications" />;
       case 'profile':
-        return <NotificationsAndProfilePage mode="profile" />;
+        return <NotificationsAndProfilePage key={activePage} mode="profile" />;
       default:
         return <DashboardPage />;
     }

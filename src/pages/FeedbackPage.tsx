@@ -16,6 +16,10 @@ export const FeedbackPage: React.FC = () => {
 
   if (!currentUser) return null;
 
+  const effectiveResourceId = approvedResources.some((r) => r.id === resourceId)
+    ? resourceId
+    : approvedResources[0]?.id || '';
+
   const myUploadedIds = new Set(
     state.resources.filter((r) => r.uploaderId === currentUser.id).map((r) => r.id)
   );
@@ -28,9 +32,9 @@ export const FeedbackPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!resourceId || !comment.trim()) return;
+    if (!effectiveResourceId || !comment.trim()) return;
     addFeedback({
-      resourceId,
+      resourceId: effectiveResourceId,
       rating,
       comment,
       suggestion,
@@ -68,13 +72,18 @@ export const FeedbackPage: React.FC = () => {
               </label>
               <select
                 id="fb-res"
-                value={resourceId}
+                value={effectiveResourceId}
                 onChange={(e) => setResourceId(e.target.value)}
+                disabled={approvedResources.length === 0}
                 className="w-full px-3 py-2 rounded-lg bg-slate-50 border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white"
               >
-                {approvedResources.map((r) => (
-                  <option key={r.id} value={r.id}>{r.title}</option>
-                ))}
+                {approvedResources.length === 0 ? (
+                  <option value="">No approved resources yet</option>
+                ) : (
+                  approvedResources.map((r) => (
+                    <option key={r.id} value={r.id}>{r.title}</option>
+                  ))
+                )}
               </select>
             </div>
 

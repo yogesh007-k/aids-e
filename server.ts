@@ -22,7 +22,7 @@ function cleanGeminiError(err: unknown): string {
   return 'Gemini API unavailable right now. Using verified Demo Fallback.';
 }
 
-async function withTimeout<T>(promise: Promise<T>, ms = 6000): Promise<T> {
+async function withTimeout<T>(promise: Promise<T>, ms = 8000): Promise<T> {
   return await Promise.race([
     promise,
     new Promise<T>((_, reject) =>

@@ -32,6 +32,7 @@ export const DoubtsPage: React.FC<DoubtsPageProps> = ({ mode }) => {
     reportDoubt,
     clearDoubtReport,
     deleteDoubt,
+    markMateAiExplained,
   } = useApp();
 
   // Ask a Doubt form + AI state
@@ -92,6 +93,7 @@ export const DoubtsPage: React.FC<DoubtsPageProps> = ({ mode }) => {
       { role: 'student', text: question },
       { role: 'ai', text: result.answer },
     ]);
+    markMateAiExplained();
     setAiLoading(false);
   };
 
@@ -144,24 +146,28 @@ export const DoubtsPage: React.FC<DoubtsPageProps> = ({ mode }) => {
     setAttachedFileName('');
   };
 
-  const filteredDoubts = state.doubts.filter((d) => {
-    if (mode === 'tutor-moderation') {
-      return d.reported || d.replies.length === 0 || true;
-    }
-    if (mode === 'senior-inbox') {
-      const matchSenior =
-        d.routedToUserId === currentUser.id ||
-        currentUser.subjects.includes(d.subject) ||
-        d.status === 'Open';
-      if (!matchSenior) return false;
-    }
-    if (statusFilter !== 'All' && d.status !== statusFilter) return false;
-    if (filterText.trim()) {
-      const q = filterText.toLowerCase();
-      return `${d.title} ${d.question} ${d.subject} ${d.topic} ${d.studentName}`.toLowerCase().includes(q);
-    }
-    return true;
-  });
+  const filteredDoubts = state.doubts
+    .filter((d) => {
+      if (mode === 'senior-inbox') {
+        const matchSenior =
+          d.routedToUserId === currentUser.id ||
+          currentUser.subjects.includes(d.subject) ||
+          d.status === 'Open';
+        if (!matchSenior) return false;
+      }
+      if (statusFilter !== 'All' && d.status !== statusFilter) return false;
+      if (filterText.trim()) {
+        const q = filterText.toLowerCase();
+        return `${d.title} ${d.question} ${d.subject} ${d.topic} ${d.studentName}`.toLowerCase().includes(q);
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      if (mode === 'tutor-moderation' && a.reported !== b.reported) {
+        return a.reported ? -1 : 1;
+      }
+      return 0;
+    });
 
   const renderDoubtThread = (d: Doubt) => (
     <article key={d.id} className="p-5 rounded-2xl bg-white border border-blue-100 shadow-xs space-y-4">

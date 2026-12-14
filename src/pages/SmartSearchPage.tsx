@@ -20,9 +20,7 @@ export const SmartSearchPage: React.FC = () => {
   const [semester, setSemester] = useState('All');
   const [type, setType] = useState<'all' | 'resources' | 'pyqs' | 'discussions' | 'links'>('all');
 
-  if (!currentUser) return null;
-
-  const onlyApproved = currentUser.role === 'junior';
+  const onlyApproved = currentUser?.role === 'junior';
 
   const results = useMemo(
     () =>
@@ -32,10 +30,12 @@ export const SmartSearchPage: React.FC = () => {
         state.resources,
         state.doubts,
         state.externalLinks,
-        onlyApproved
+        Boolean(onlyApproved)
       ),
     [query, department, semester, type, state.resources, state.doubts, state.externalLinks, onlyApproved]
   );
+
+  if (!currentUser) return null;
 
   const handleRunSearch = (term: string) => {
     setQuery(term);
